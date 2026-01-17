@@ -65,7 +65,11 @@ public class GerenciadorDeOfertas
 
     }
 
-
+    public OfertaViagem? RecuperaMaiorDesconto(Func<OfertaViagem, bool> filtro) => ofertaViagem
+        .Where(filtro)
+        .OrderBy(o => o.Preco)
+        .Where(o => o.Ativa) 
+        .FirstOrDefault();
     public void CarregarOfertas()
     {
         AdicionarOfertaNaLista(new OfertaViagem(new Rota("São Paulo", "Curitiba"), new Periodo(new DateTime(2024, 1, 15), new DateTime(2024, 1, 20)), 500));
