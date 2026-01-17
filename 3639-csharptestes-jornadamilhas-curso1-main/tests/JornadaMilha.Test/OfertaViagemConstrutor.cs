@@ -44,23 +44,23 @@ namespace JornadaMilha.Test
             double preco = -450;
             OfertaViagem oferta = new OfertaViagem(rota, periodo, preco);
 
-            Assert.Contains("A oferta de viagem não possui rota ou período válidos.", oferta.Erros.Sumario);
+            Assert.Contains("Erro: Data de ida não pode ser maior que a data de volta.", oferta.Erros.Sumario);
             Assert.False(oferta.EhValido);
         }
+
         [Fact]
-        public void RetornaMensagemDeErroDePrecoInvalidoQuandoPrecoMenorQueZero()
+        public void RetornaTresErrosDeValidacaoQuandoRotaPeriodoEPrecoInvalidos()
         {
-
             //arrange
+            int quantidadeEsperada = 3; 
             Rota rota = null;
-            Periodo periodo = new Periodo(new DateTime(2024, 12, 20), new DateTime(2024, 12, 30));
-            double preco = 100.0;
-
+            Periodo periodo = new Periodo(new DateTime(2024, 6, 1), new DateTime(2024, 5, 1));
+            double preco = -150;
             //act
             OfertaViagem oferta = new OfertaViagem(rota, periodo, preco);
 
             //assert
-            Assert.Contains("O preço da oferta de viagem deve ser maior que zero.", oferta.Erros.Sumario);
+            Assert.Equal(quantidadeEsperada, oferta.Erros.Count());
         }
     }
 }

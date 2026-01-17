@@ -25,22 +25,22 @@ namespace JornadaMilha.Test
             Assert.Equal(precoComDesconto, oferta.Preco);
         }
 
-        [Fact]
-        public void RetornaDescontoMaximoQuandoValorDescontoMaiorQuePreco()
+        [Theory]
+        [InlineData(120,30)]
+        [InlineData(100,30)]
+        public void RetornaDescontoMaximoQuandoValorDescontoMaiorOuIgualQuePreco(double desconto, double precoComDesconto)
         {
             //arrange
             Rota rota = new Rota("origem", "destinob");
             Periodo periodo = new Periodo(new DateTime(2026, 05, 01), new DateTime(2026, 05, 10));
             double precoOriginal = 100.00;
-            double desconto = 120.00;
-            double precoComDesconto = 30.00;
             OfertaViagem oferta = new OfertaViagem(rota, periodo, precoOriginal);
 
             //act
             oferta.Desconto = desconto;
 
             //assert
-            Assert.Equal(precoComDesconto, oferta.Preco,0.001);  //tolerância de 0.001 para evitar problemas de precisão com ponto flutuante
+            Assert.Equal(precoComDesconto, oferta.Preco, 0.001);  //tolerância de 0.001 para evitar problemas de precisão com ponto flutuante
         }
         [Fact]
         public void RetornaPrecoOriginalQuandoValorDescontoNegativo()
