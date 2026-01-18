@@ -39,5 +39,15 @@ namespace JornadaMilhas.Test.Integracao
             Context.OfertasViagem.AddRange(lista);
             Context.SaveChanges();
         }
+
+        public async Task LimpaDadosDoBanco()
+        {
+            Context.OfertasViagem.RemoveRange(Context.OfertasViagem);
+            Context.Rotas.RemoveRange(Context.Rotas);
+            await Context.SaveChangesAsync();
+
+            Context.Database.ExecuteSqlRaw("DELETE FROM OfertasViagem");
+            Context.Database.ExecuteSqlRaw("DELETE FROM Rotas");
+        }
     }
 }

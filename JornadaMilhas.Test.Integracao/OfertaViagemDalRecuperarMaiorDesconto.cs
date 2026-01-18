@@ -48,5 +48,31 @@ namespace JornadaMilhas.Test.Integracao
             Assert.NotNull(oferta);
             Assert.Equal(precoEsperado, oferta.Preco, 0.0001);
         }
+
+        [Fact]public void RetornaOfertaEspecificaQuandoDestinoSaoPauloEDesconto60()
+        {
+            //arrange
+            var rota = new Rota("Curitiba", "São Paulo");
+            Periodo periodo = new PeriodoFaker() { DataInicial = new DateTime(2024, 5, 20) }.Build();
+            fixture.CriaDadosFake();
+
+
+            var ofertaEscolhida = new OfertaViagem(rota, periodo, 80)
+            {
+                Desconto = 60,
+                Ativa = true
+            };
+
+            var dal = new OfertaViagemDAL(context);
+            Func<OfertaViagem, bool> filtro = o => o.Rota.Destino.Equals("São Paulo");
+            var precoEsperado = 20;
+
+            //act
+            var oferta = dal.RecuperaMaiorDesconto(filtro);
+
+            //assert
+            Assert.NotNull(oferta);
+            Assert.Equal(precoEsperado, oferta.Preco, 0.0001);
+        }
     }
 }
